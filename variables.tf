@@ -245,7 +245,7 @@ variable "egress_nat_enabled" {
 variable "dns_proxy_enabled" {
   description = "Enable or disable DNS proxy."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "dns_type" {

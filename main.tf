@@ -62,8 +62,10 @@ resource "azurerm_palo_alto_local_rulestack" "this" {
 
 # VWAN Appliance
 resource "azapi_resource" "vwan" {
-  count     = var.network_type == "VWAN" ? 1 : 0
-  type      = "Microsoft.Network/networkVirtualAppliances@2024-05-01"
+  count                     = var.network_type == "VWAN" ? 1 : 0
+  type                      = "Microsoft.Network/networkVirtualAppliances@2024-07-01"
+  schema_validation_enabled = false
+
   name      = var.name
   parent_id = local.resource_group_id
   location  = var.location
@@ -81,7 +83,7 @@ resource "azapi_resource" "vwan" {
 
 # Cloud NGFW
 resource "azapi_resource" "palo_alto_cloud_ngfw" {
-  type                      = "PaloAltoNetworks.Cloudngfw/firewalls@2024-02-07-preview"
+  type                      = "PaloAltoNetworks.Cloudngfw/firewalls@2025-05-23"
   schema_validation_enabled = false
   name                      = var.name
   parent_id                 = local.resource_group_id
