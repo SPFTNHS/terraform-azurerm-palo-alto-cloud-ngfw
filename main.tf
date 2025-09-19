@@ -167,7 +167,7 @@ resource "azapi_resource" "palo_alto_cloud_ngfw" {
       }
       dnsSettings = {
         enableDnsProxy = var.dns_proxy_enabled ? "ENABLED" : "DISABLED"
-        enabledDnsType = var.dns_proxy_enabled ? var.dns_type : null
+        enabledDnsType = var.dns_type
         dnsServers = var.dns_proxy_enabled && var.dns_type == "CUSTOM" ? [
           for ip in var.dns_servers : {
             address = ip
